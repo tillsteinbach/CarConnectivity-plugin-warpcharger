@@ -1,0 +1,54 @@
+[build-system]
+requires = [
+    "setuptools>=61.0",
+    "setuptools_scm>=8"
+]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "carconnectivity-plugin-warpcharger"
+description = "CarConnectivity plugin for connecting to Warp Charger wallbox devices"
+dynamic = ["version"]
+requires-python = ">=3.9"
+authors = [
+    { name = "Till Steinbach" }
+]
+dependencies = [
+    "carconnectivity>=0.11.8",
+    "requests~=2.32.5",
+    "python-dateutil~=2.9.0"
+]
+readme = "README.md"
+license = "MIT"
+license-files = [
+    "LICENSE",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: End Users/Desktop",
+    "Intended Audience :: System Administrators",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Utilities",
+    "Topic :: System :: Monitoring",
+    "Topic :: Home Automation"
+]
+
+[project.urls]
+Homepage = "https://github.com/tillsteinbach/CarConnectivity-plugin-warpcharger"
+Repository = "https://github.com/tillsteinbach/CarConnectivity-plugin-warpcharger"
+"Bug Tracker" = "https://github.com/tillsteinbach/CarConnectivity-plugin-warpcharger/issues"
+
+[tool.setuptools_scm]
+write_to = "src/carconnectivity_plugins/warpcharger/_version.py"
+
+[tool.pylint.format]
+max-line-length = 160
+ignore-patterns = "_version.py"
+
+[tool.bandit]
+targets = "carconnectivity_plugins"
